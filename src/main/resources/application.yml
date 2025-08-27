@@ -7,13 +7,13 @@ spring:
   ai:
     openai:
       base-url: https://api-inference.modelscope.cn
-      api-key: ms-736c42f6-b743-49f8-acb0-bdfac786fd4b
+      api-key: ${MODEL_SCOPE_API_KEY}
       chat:
         options:
           model: Qwen/Qwen3-235B-A22B-Instruct-2507
           temperature: 0.7
       embedding:
-        api-key: sk-24642a3800454e89b07e1135f31bdf9e
+        api-key: ${DASH_SCOPE_API_KEY}
         base-url: https://dashscope.aliyuncs.com/compatible-mode
         options:
           model: text-embedding-v2

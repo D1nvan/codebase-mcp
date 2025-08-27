@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: meta-codebase
+  ai:
+    openai:
+      base-url: https://api-inference.modelscope.cn
+      api-key: ms-736c42f6-b743-49f8-acb0-bdfac786fd4b
+      chat:
+        options:
+          model: Qwen/Qwen3-235B-A22B-Instruct-2507
+          temperature: 0.7
+      embedding:
+        api-key: sk-24642a3800454e89b07e1135f31bdf9e
+        base-url: https://dashscope.aliyuncs.com/compatible-mode
+        options:
+          model: text-embedding-v2
+          dimensions: 1536
+    mcp:
+      server:
+        name: codebase-server
+        version: 1.0.0
+        type: SYNC  # Recommended for reactive applications
+        instructions: "code usages about croods framework"
+        sse-message-endpoint: /mcp/messages
+    vectorstore:
+      elasticsearch:
+        initialize-schema: true
+        index-name: codebase
+        similarity: cosine
+        dimensions: 1536
+
+  elasticsearch:
+    uris: http://127.0.0.1:9200
+    username: elastic
+    password: +sFVvNWrp_8kRW6gn_kk
+

@@ -1,22 +1,20 @@
-package com.metadata.codebase.etl;
+package com.metadata.codebase.service;
 
-import lombok.AllArgsConstructor;
+import com.metadata.codebase.etl.ResourceReader;
+import com.metadata.codebase.etl.ResourceTransformer;
+import com.metadata.codebase.etl.ResourceWriter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugmenter;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
-import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.elasticsearch.ElasticsearchVectorStore;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @Slf4j
-public class EtlPipelineService {
+public class RagService {
 
     private final ResourceReader resourceReader;
     private final ResourceTransformer resourceTransformer;
@@ -27,9 +25,10 @@ public class EtlPipelineService {
     private final String systemPrompt = """
             You are a helpful assistant.
             Your goal is to answer user questions based on all information provided to you, `DO NOT FABRICATED ANY THINGS`.
+            If no extra information given to you, just return you don't know.
             """;
 
-    public EtlPipelineService(ResourceReader resourceReader, ResourceTransformer resourceTransformer, ResourceWriter resourceWriter
+    public RagService(ResourceReader resourceReader, ResourceTransformer resourceTransformer, ResourceWriter resourceWriter
             , ElasticsearchVectorStore elasticsearchVectorStore, ChatClient.Builder builder) {
         this.resourceReader = resourceReader;
         this.resourceTransformer = resourceTransformer;

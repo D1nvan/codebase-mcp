@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: meta-codebase
+  main:
+    allow-circular-references: true
   ai:
     openai:
       base-url: https://api-inference.modelscope.cn
@@ -20,11 +22,23 @@ spring:
           dimensions: 1536
     mcp:
       server:
+        enabled: true
         name: codebase-server
         version: 1.0.0
+        stdio: false
         type: SYNC  # Recommended for reactive applications
         instructions: "code usages about croods framework"
         sse-message-endpoint: /mcp/messages
+        sse-endpoint: /sse
+        # MCP 服务能力配置
+        capabilities:
+          tool: true
+          resource: true
+          prompt: true
+          completion: false
+          roots: false
+          sampling: false
+
     vectorstore:
       elasticsearch:
         initialize-schema: true

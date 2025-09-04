@@ -22,10 +22,10 @@ public class RagService {
     private final ElasticsearchVectorStore elasticsearchVectorStore;
     private final ChatClient chatClient;
 
-    private final String systemPrompt = """
+    private final static String SYSTEM_PROMPT = """
             You are a helpful assistant.
             Your goal is to answer user questions based on all information provided to you, `DO NOT FABRICATED ANY THINGS`.
-            If no extra information given to you, just return you don't know.
+            If no extra information was given to you, just return you don't know.
             """;
 
     public RagService(ResourceReader resourceReader, ResourceTransformer resourceTransformer, ResourceWriter resourceWriter
@@ -53,7 +53,7 @@ public class RagService {
                         .build())
                 .build();
 
-        return chatClient.prompt(systemPrompt)
+        return chatClient.prompt(SYSTEM_PROMPT)
                 .user(query)
                 .advisors(retrievalAugmentationAdvisor)
                 .call().content();

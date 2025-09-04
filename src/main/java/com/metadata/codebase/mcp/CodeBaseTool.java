@@ -18,12 +18,7 @@ public class CodeBaseTool {
 
     @Tool(name = "searchCroodsUasge", description="Help answer questions about the code usage of the Croods framework")
     public String searchCroodsUasge(@Param("query") String query){
-        if (ragService != null) {
-            return ragService.search(query);
-        } else {
-            log.warn("RagService not available for searchCroodsUasge tool");
-            return "Service not available";
-        }
+        return ragService.search(query);
     }
 
 }

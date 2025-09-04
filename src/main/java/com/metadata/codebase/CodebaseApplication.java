@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MetaCodebaseApplication {
+public class CodebaseApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(MetaCodebaseApplication.class, args);
+        SpringApplication.run(CodebaseApplication.class, args);
     }
 
 }

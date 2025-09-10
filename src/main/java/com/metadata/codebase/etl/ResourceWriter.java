@@ -16,7 +16,13 @@ public class ResourceWriter implements DocumentWriter {
 
     @Override
     public void accept(List<Document> documents) {
-        elasticsearchVectorStore.add(documents);
+        int batchSize = 25;
+        for (int i = 0; i < documents.size(); i += batchSize) {
+            int end = Math.min(i + batchSize, documents.size());
+            List<Document> batch = documents.subList(i, end);
+            elasticsearchVectorStore.add(batch);
+        }
+
     }
 
 }

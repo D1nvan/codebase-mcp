@@ -3,9 +3,11 @@ package com.metadata.codebase.controller;
 import com.metadata.codebase.service.RagService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.document.Document;
 import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,16 +32,15 @@ public class RagController {
         ragService.save(resource);
     }
 
-    @GetMapping("/search")
-    public String search(String query) {
-        log.info("start search data");
-        return ragService.search(query);
+    @GetMapping("/retrieve")
+    public List<Document> retrieve(String query) {
+        log.info("start retrieve data");
+        return ragService.retrieve(query);
     }
 
     @PostMapping("/categorySync")
-    public void upload(@RequestParam("categorys") List<String> list)  {
+    public void upload(@RequestBody List<String> list)  {
         log.info("wirte data: {}", list.toString());
-        // 将MultipartFile转换为Resource
         ragService.add(list);
     }
 

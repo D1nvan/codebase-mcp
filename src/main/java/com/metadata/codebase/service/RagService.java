@@ -6,6 +6,7 @@ import com.metadata.codebase.etl.ResourceWriter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugmenter;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
@@ -13,7 +14,6 @@ import org.springframework.ai.vectorstore.elasticsearch.ElasticsearchVectorStore
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -53,12 +53,23 @@ public class RagService {
         resourceWriter.accept(documents);
     }
 
+    public List<Document> retrieve(String query){
+        VectorStoreDocumentRetriever retriever = VectorStoreDocumentRetriever.builder()
+                .vectorStore(elasticsearchVectorStore)
+                .similarityThreshold(0.4)
+                .topK(5)
+                .build();
+        List<Document> documents = retriever.retrieve(new Query(query));
+
+        return documents;
+    }
+
     public String search(String query){
         RetrievalAugmentationAdvisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
                 .documentRetriever(VectorStoreDocumentRetriever.builder()
                         .vectorStore(elasticsearchVectorStore)
                         .similarityThreshold(0.4)
-                        .topK(5)
+                        .topK(2)
                         .build())
                 .queryAugmenter(ContextualQueryAugmenter.builder()
                         .allowEmptyContext(true)

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/rag")
@@ -33,6 +34,13 @@ public class RagController {
     public String search(String query) {
         log.info("start search data");
         return ragService.search(query);
+    }
+
+    @PostMapping("/categorySync")
+    public void upload(@RequestParam("categorys") List<String> list)  {
+        log.info("wirte data: {}", list.toString());
+        // 将MultipartFile转换为Resource
+        ragService.add(list);
     }
 
 }
